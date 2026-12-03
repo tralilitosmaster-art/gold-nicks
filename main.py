@@ -813,3 +813,39 @@ if __name__ == "__main__":
         except Exception as e:
             print("Polling error:", e)
             time.sleep(5)
+
+# ============== RENDER WEB SERVICE ==============
+
+from flask import Flask
+from threading import Thread
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "GOLD NICKS is running! 💎", 200
+
+@app.route("/health")
+def health():
+    return {"status": "ok", "bot": "GOLD NICKS"}, 200
+
+
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
+
+if __name__ == "__main__":
+    Thread(target=run_web, daemon=True).start()
+
+    print("[!] GOLD NICKS started on Render!")
+
+    while True:
+        try:
+            bot.infinity_polling(
+                timeout=60,
+                long_polling_timeout=60
+            )
+        except Exception as e:
+            print(f"Polling error: {e}")
+            time.sleep(5)
